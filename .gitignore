@@ -1,1 +1,7 @@
 Brewfile.lock.json
+.emacs.d/.backup/
+.emacs.d/.framesize
+.emacs.d/.framesize~
+.emacs.d/el-get/
+.emacs.d/eln-cache/
+.emacs.d/tramp
