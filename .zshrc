@@ -239,7 +239,12 @@ esac
 # Antigravity
 export PATH="$HOME/.antigravity-ide/antigravity-ide/bin:$PATH"
 
+# Cargo
+export PATH="$HOME/.cargo/bin:$PATH"
+
 # zsh-syntax-highlighting (should be at the very end)
 if [ -f ~/.zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]; then
   source ~/.zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 fi
+
+setopt interactivecomments
