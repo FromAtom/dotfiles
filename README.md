@@ -1,18 +1,22 @@
 # dotfiles
 
+`mise bootstrap` で管理している macOS 向けの dotfiles リポジトリです。
+
+## クイックスタート
+
+Xcode Command Line Tools、[Homebrew](https://brew.sh/)、[mise](https://mise.jdx.dev/installing-mise.html) をインストールした状態で以下を実行します（初回手順の詳細は [SETUP.md](./SETUP.md) を参照）。
+
 ```sh
-# Clone with submodules
-$ git clone --recursive git@github.com:FromAtom/dotfiles.git
+brew install ghq
+mkdir -p ~/projects
+GHQ_ROOT=~/projects ghq get https://github.com/FromAtom/dotfiles.git
+cd ~/projects/github.com/FromAtom/dotfiles
 
-# Or if already cloned
-$ git submodule update --init --recursive
+# 個人用 Mac
+./setup.sh personal
 
-$ ./setup.sh
+# 仕事用 Mac
+./setup.sh work
 ```
-# for Mac
 
-## Dockの全てのアイコンを削除する
-```sh
-defaults write com.apple.dock persistent-apps -array
-killall Dock
-```
+詳細な手順、仕事用 Mac の追加設定、日々の同期コマンドなどは [SETUP.md](./SETUP.md) を参照してください。

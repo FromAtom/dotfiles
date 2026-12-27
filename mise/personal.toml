@@ -1,0 +1,9 @@
+# Personal Mac only (linked to ~/.config/mise/conf.d/10-personal.toml by ./setup.sh personal)
+[bootstrap.hooks]
+final = """
+set -eu
+# Antigravity CLI (agy)
+if [ ! -x "$HOME/.local/bin/agy" ] && ! command -v agy >/dev/null 2>&1; then
+  curl -fsSL https://antigravity.google/cli/install.sh | bash
+fi
+"""
