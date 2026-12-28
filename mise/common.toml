@@ -17,6 +17,7 @@ pnpm = "latest"
 swiftformat = "latest"
 swiftlint = "latest"
 "github:hokaccha/givy" = "latest"
+"npm:@aikidosec/safe-chain" = "latest"
 
 [bootstrap.brew]
 # 手動・既存Homebrewで導入済みのパッケージ/アプリを取り込む

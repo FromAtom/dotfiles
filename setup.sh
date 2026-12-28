@@ -43,6 +43,11 @@ chmod 700 "$HOME/.ssh" "$HOME/.ssh/config.d"
 # 3. mise bootstrap 実行
 mise bootstrap
 
+if [ ! -f "$HOME/.safe-chain/scripts/init-posix.sh" ]; then
+  echo ""
+  echo "[safe-chain] 初期化スクリプトが未作成です。初回のみ \`safe-chain setup\` を実行してください。"
+fi
+
 if [ "$profile" = "work" ]; then
   cat <<'EOF'
 

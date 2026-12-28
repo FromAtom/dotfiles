@@ -33,7 +33,13 @@ cd ~/projects/github.com/FromAtom/dotfiles
 ./setup.sh work
 ```
 
-6. SSH 鍵や 1Password の設定完了後、必要に応じてリモート URL を SSH に切り替えます。
+6. Safe Chain のシェル統合を初回のみ実行します（`~/.safe-chain/scripts/init-posix.sh` が生成されます）。
+
+```sh
+safe-chain setup
+```
+
+7. SSH 鍵や 1Password の設定完了後、必要に応じてリモート URL を SSH に切り替えます。
 
 ```sh
 git remote set-url origin git@github.com:FromAtom/dotfiles.git
