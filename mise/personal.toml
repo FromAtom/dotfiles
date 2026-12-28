@@ -1,4 +1,9 @@
 # Personal Mac only (linked to ~/.config/mise/conf.d/10-personal.toml by ./setup.sh personal)
+[dotfiles."~/.ssh/config.d/personal.conf"]
+create_if_missing = true
+permissions = "0600"
+content = ""
+
 [bootstrap.hooks]
 final = """
 set -eu

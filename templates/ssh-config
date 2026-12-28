@@ -1,2 +1,0 @@
-Include ~/.ssh/config.d/*.conf
-Include ~/projects/github.com/FromAtom/dotfiles/ssh/config

@@ -36,45 +36,11 @@ else
   rm -f "$HOME/.config/mise/conf.d/10-personal.toml"
 fi
 
-# 2. Git: ~/.config/git/config をローカルのエントリーポイントとし、公開設定 (config.common) とローカル設定 (config.local) を include する
-mkdir -p "$HOME/.config/git"
-if [ -L "$HOME/.config/git/config" ]; then
-  rm "$HOME/.config/git/config"
-fi
-if [ ! -e "$HOME/.config/git/config" ]; then
-  cp "${THIS_DIR}/templates/git-config" "$HOME/.config/git/config"
-elif ! grep -Fq "config.common" "$HOME/.config/git/config"; then
-  echo "エラー: ~/.config/git/config がすでに存在し、config.common の include が含まれていません。" >&2
-  echo "既存の設定を ~/.config/git/config.local に退避して ~/.config/git/config を削除するか、以下の [include] を追記してから再実行してください:" >&2
-  echo "  [include]" >&2
-  echo "      path = ~/.config/git/config.common" >&2
-  echo "  [include]" >&2
-  echo "      path = ~/.config/git/config.local" >&2
-  exit 1
-fi
-
-# 3. SSH: ~/.ssh/config をローカルのエントリーポイントとし、~/.ssh/config.d/*.conf と公開設定を Include する
+# 2. SSH: ディレクトリのパーミッション設定
 mkdir -p "$HOME/.ssh/config.d"
 chmod 700 "$HOME/.ssh" "$HOME/.ssh/config.d"
-if [ -L "$HOME/.ssh/config" ] && [ ! -e "$HOME/.ssh/config" ]; then
-  rm "$HOME/.ssh/config"
-fi
-if [ ! -e "$HOME/.ssh/config" ]; then
-  cp "${THIS_DIR}/templates/ssh-config" "$HOME/.ssh/config"
-  chmod 600 "$HOME/.ssh/config"
-elif ! grep -Fq "${THIS_DIR}/ssh/config" "$HOME/.ssh/config" && ! grep -Fq "~/projects/github.com/FromAtom/dotfiles/ssh/config" "$HOME/.ssh/config"; then
-  echo "エラー: ~/.ssh/config がすでに存在し、${THIS_DIR}/ssh/config の Include が含まれていません。" >&2
-  echo "既存の設定を ~/.ssh/config.d/${profile}.conf に退避して ~/.ssh/config を削除するか、以下の Include を追記してから再実行してください:" >&2
-  echo "  Include ~/.ssh/config.d/*.conf" >&2
-  echo "  Include \"${THIS_DIR}/ssh/config\"" >&2
-  exit 1
-fi
-if [ ! -e "$HOME/.ssh/config.d/${profile}.conf" ]; then
-  touch "$HOME/.ssh/config.d/${profile}.conf"
-  chmod 600 "$HOME/.ssh/config.d/${profile}.conf"
-fi
 
-# 4. mise bootstrap 実行
+# 3. mise bootstrap 実行
 mise bootstrap
 
 if [ "$profile" = "work" ]; then

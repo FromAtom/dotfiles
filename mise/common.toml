@@ -87,6 +87,23 @@ adopt = true
 "~/.config/wezterm/wezterm.lua" = { source = "~/projects/github.com/FromAtom/dotfiles/wezterm/wezterm.lua" }
 "~/.config/starship.toml" = { source = "~/projects/github.com/FromAtom/dotfiles/starship/starship.toml" }
 
+[dotfiles."~/.config/git/config"]
+create_if_missing = true
+content = """
+[include]
+	path = ~/.config/git/config.common
+[include]
+	path = ~/.config/git/config.local
+"""
+
+[dotfiles."~/.ssh/config"]
+create_if_missing = true
+permissions = "0600"
+content = """
+Include ~/.ssh/config.d/*.conf
+Include ~/projects/github.com/FromAtom/dotfiles/ssh/config
+"""
+
 [bootstrap.macos.defaults.NSGlobalDomain]
 # ref: https://fromatom.hatenablog.com/entry/2018/09/14/134142
 ApplePressAndHoldEnabled = false

@@ -43,7 +43,7 @@ git remote set-url origin git@github.com:FromAtom/dotfiles.git
 
 `./setup.sh work` の完了後、仕事用の設定を追加します。
 
-1. 仕事用の SSH 鍵を準備し、`./setup.sh work` が空で作成（`chmod 600`）した `~/.ssh/config.d/work.conf` に接続設定を記入します。
+1. 仕事用の SSH 鍵を準備し、`~/.ssh/config.d/work.conf`（`chmod 600`）を作成して接続設定を記入します。
 2. 仕事用の非公開リポジトリを clone し、その中の手順に従います。
 
 ## 3. 設定ファイルの役割と配置
