@@ -1,142 +1,101 @@
-##-*- coding: utf-8-unix -*-
-#
+# ==============================================================================
+# 1. Environment & PATH
+# ==============================================================================
 
-## Plugins (git submodule)
-# zsh-syntax-highlighting (at the end for better performance)
-# zsh-notify
-if [ -f ~/.zsh/plugins/zsh-notify/notify.zsh ]; then
-  source ~/.zsh/plugins/zsh-notify/notify.zsh
-fi
-## Plugins ^
+typeset -U path PATH
+typeset -U fpath FPATH
 
-## import ENV
-if [ -f ~/.env.zsh ]; then
-  source ~/.env.zsh
-fi
+# Locale
+export LANG=ja_JP.UTF-8
+case ${UID} in
+  0)
+    LANG=C
+    ;;
+esac
 
-##users generic .zshrc file for zsh(1)
-#
-export PATH=~/bin:$PATH
-
-##For homebrew PATH
-export PATH=/usr/local/bin:$PATH
-export PATH=/usr/local/sbin:$PATH
-export PATH=/opt/homebrew/bin:$PATH
-export PATH=/opt/homebrew/sbin:$PATH
-
-##For rbenv PATH
-export PATH=$HOME/.rbenv/bin:$PATH
-eval "$(rbenv init -)"
-
-##For pyenv
-export PYENV_ROOT="$HOME/.pyenv"
-export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init -)"
-
-##For gibo
-alias gignore='gibo -l | sed "/=/d" | tr "\t", "\n" | sed "/^$/d" | sort | peco | xargs gibo'
-
-##For adb
-export PATH=$HOME/Library/Android/sdk/platform-tools:$PATH
-
-## for Go-lang
-if (( $+commands[go] )); then
-  export GOPATH=$HOME/.go
-  export PATH=$PATH:$GOPATH/bin
+# Homebrew
+if [ -x /opt/homebrew/bin/brew ]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+elif [ -x /usr/local/bin/brew ]; then
+  eval "$(/usr/local/bin/brew shellenv)"
 fi
 
-## for nodebrew
-export PATH=$HOME/.nodebrew/current/bin:$PATH
+# mise
+export PATH="$HOME/.local/bin:$PATH"
+if (( $+commands[mise] )); then
+  eval "$(mise activate zsh)"
+fi
 
-##For git diff-highlight
-export PATH=$PATH:/opt/homebrew/share/git-core/contrib/diff-highlight
+# git diff-highlight
+[ -d "${HOMEBREW_PREFIX:-/opt/homebrew}/share/git-core/contrib/diff-highlight" ] && \
+  export PATH="$PATH:${HOMEBREW_PREFIX:-/opt/homebrew}/share/git-core/contrib/diff-highlight"
 
-##For less code-highlight
-export LESS='-R'
-export LESSOPEN='| /opt/homebrew/bin/src-hilite-lesspipe.sh  %s'
+# pnpm
+export PNPM_HOME="$HOME/Library/pnpm"
+[ -d "$PNPM_HOME" ] && export PATH="$PNPM_HOME:$PATH"
+[ -d "$PNPM_HOME/bin" ] && export PATH="$PNPM_HOME/bin:$PATH"
 
-## cd git repo top
-#
-function groot() {
-    cd ./$(git rev-parse --show-cdup)
-    if [ $# = 1 ]; then
-        cd $1
-    fi
-}
+# Antigravity
+[ -d "$HOME/.antigravity-ide/antigravity-ide/bin" ] && \
+  export PATH="$HOME/.antigravity-ide/antigravity-ide/bin:$PATH"
 
-## setting for peco
-for f (~/.zsh/peco-sources/*) source "${f}" # load peco sources
-bindkey '^r' peco-select-history
-bindkey '^u' peco-cdr
-bindkey "^g^a" peco-select-git-add
-bindkey "^g^b" peco-git-recent-branches
-bindkey "^g^b^a" peco-git-recent-all-branches
-bindkey "^h" peco-select-ssh
-bindkey "^x^o" peco-cdr-and-open-xcode
-bindkey "^g^p" peco-checkout-pull-request
-bindkey "^g^g" ghq-select-repository
+# Cargo
+[ -d "$HOME/.cargo/bin" ] && export PATH="$HOME/.cargo/bin:$PATH"
 
-## setting for cdr
-#
+# Google Cloud SDK PATH
+[ -f "${HOMEBREW_PREFIX:-/opt/homebrew}/share/google-cloud-sdk/path.zsh.inc" ] && \
+  source "${HOMEBREW_PREFIX:-/opt/homebrew}/share/google-cloud-sdk/path.zsh.inc"
+
+# ==============================================================================
+# 2. Zsh Options & History
+# ==============================================================================
+
+setopt auto_cd              # auto change directory
+setopt auto_pushd           # auto directory pushd (cd -[tab])
+setopt correct              # command correct edition before completion
+setopt list_packed          # compact complete list display
+setopt noautoremoveslash    # do not remove postfix slash of command line
+setopt nolistbeep           # no beep sound when complete list displayed
+setopt interactivecomments  # allow comments in interactive shell
+
+HISTFILE=${HOME}/.zsh_history
+HISTSIZE=50000
+SAVEHIST=50000
+setopt hist_ignore_dups     # ignore duplicate command history entries
+setopt share_history        # share command history across sessions
+
+# ==============================================================================
+# 3. Completion & cdr
+# ==============================================================================
+
+[ -d "${HOMEBREW_PREFIX:-/opt/homebrew}/share/zsh-completions" ] && \
+  fpath=("${HOMEBREW_PREFIX:-/opt/homebrew}/share/zsh-completions" $fpath)
+
+autoload -Uz compinit && compinit
+
+# Google Cloud SDK completion (after compinit)
+[ -f "${HOMEBREW_PREFIX:-/opt/homebrew}/share/google-cloud-sdk/completion.zsh.inc" ] && \
+  source "${HOMEBREW_PREFIX:-/opt/homebrew}/share/google-cloud-sdk/completion.zsh.inc"
+
+# cdr
 autoload -Uz chpwd_recent_dirs cdr add-zsh-hook
 add-zsh-hook chpwd chpwd_recent_dirs
 zstyle ':chpwd:*' recent-dirs-max 5000
 zstyle ':chpwd:*' recent-dirs-default yes
 zstyle ':completion:*' recent-dirs-insert both
 
-## Environment variable configuration
-#
-# LANG
-#
-export LANG=ja_JP.UTF-8
-case ${UID} in
-    0)
-        LANG=C
-        ;;
-esac
+# ==============================================================================
+# 4. Keybinds & Peco
+# ==============================================================================
 
-## Default shell configuration
-#
-# set prompt
-#
-
-# auto change directory
-#
-setopt auto_cd
-
-# auto directory pushd that you can get dirs list by cd -[tab]
-#
-setopt auto_pushd
-
-# command correct edition before each completion attempt
-#
-setopt correct
-
-# compacked complete list display
-#
-setopt list_packed
-
-# no remove postfix slash of command line
-#
-setopt noautoremoveslash
-
-# no beep sound when complete list displayed
-#
-setopt nolistbeep
-
-## Keybind configuration
-#
-# emacs like keybind (e.x. Ctrl-a gets to line head and Ctrl-e gets
-#   to end) and something additions
-#
+# Emacs-like keybinds
 bindkey -e
-bindkey "^[[1~" beginning-of-line # Home gets to line head
-bindkey "^[[4~" end-of-line # End gets to line end
-bindkey "^[[3~" delete-char # Del
+bindkey "^[[1~" beginning-of-line  # Home
+bindkey "^[[4~" end-of-line        # End
+bindkey "^[[3~" delete-char        # Del
 
-# historical backward/forward search with linehead string binded to ^P/^N
-#
-autoload history-search-end
+# Historical backward/forward search with linehead string (^P/^N)
+autoload -Uz history-search-end
 zle -N history-beginning-search-backward-end history-search-end
 zle -N history-beginning-search-forward-end history-search-end
 bindkey "^p" history-beginning-search-backward-end
@@ -144,107 +103,82 @@ bindkey "^n" history-beginning-search-forward-end
 bindkey "\\ep" history-beginning-search-backward-end
 bindkey "\\en" history-beginning-search-forward-end
 
-# reverse menu completion binded to Shift-Tab
-#
+# Reverse menu completion (Shift-Tab)
 bindkey "\e[Z" reverse-menu-complete
 
+# Peco sources & keybinds (after bindkey -e)
+for f (~/.zsh/peco-sources/*(N)) source "${f}"
+bindkey '^r' peco-select-history
+bindkey '^u' peco-cdr
+bindkey "^g^a" peco-select-git-add
+bindkey "^g^b" peco-git-recent-branches
+bindkey "^g^b^a" peco-git-recent-all-branches
+bindkey "^h" peco-select-ssh
+bindkey "^g^p" peco-checkout-pull-request
+bindkey "^g^g" ghq-select-repository
 
-## Command history configuration
-#
-HISTFILE=${HOME}/.zsh_history
-HISTSIZE=50000
-SAVEHIST=50000
-setopt hist_ignore_dups     # ignore duplication command history list
-setopt share_history        # share command history data
+# ==============================================================================
+# 5. Pager (less)
+# ==============================================================================
 
+export LESS='-R'
+(( $+commands[src-hilite-lesspipe.sh] )) && \
+  export LESSOPEN="| $commands[src-hilite-lesspipe.sh] %s"
 
-## zsh editor
-#
-autoload zed
+# ==============================================================================
+# 6. Functions & Aliases
+# ==============================================================================
 
-## Alias configuration
-#
-# expand aliases before completing
-#
-setopt complete_aliases     # aliased ls needs if file/dir completions work
+# cd to git repository root
+function groot() {
+  local root
+  root="$(git rev-parse --show-toplevel 2>/dev/null)" || return 1
+  cd -- "${root}/${1:-}"
+}
 
+alias gignore='gibo list | sort | peco | xargs gibo dump'
 alias j="jobs -l"
 
 case "${OSTYPE}" in
-    freebsd*)
+  freebsd*)
     alias ls="ls -G -w"
     ;;
-    darwin*)
-    alias ls="eza --icons"
+  darwin*)
+    if (( $+commands[eza] )); then
+      alias ls="eza --icons"
+    else
+      alias ls="ls -G -w"
+    fi
     ;;
-    linux*)
+  linux*)
     alias ls="ls --color"
     ;;
 esac
 
-alias ks="ls"
 alias la="ls -a"
-alias lf="ls -F"
 alias ll="ls -l"
 alias lla="ls -la"
 alias lal="ls -la"
 alias du="du -h"
 alias df="df -h"
-alias su="su -l"
 alias g='git'
 alias be='bundle exec'
-alias gpull='git pull origin $(git rev-parse --abbrev-ref HEAD)'
-
-## Xcodeのプロジェクトを簡単に開けるようにする
 alias xc='xed .'
 
-## load user .zshrc configuration file
-#
-[ -f ${HOME}/.zshrc.mine ] && source ${HOME}/.zshrc.mine
+# ==============================================================================
+# 7. Prompt, Security & Plugins
+# ==============================================================================
 
-# Source [/opt/homebrew/share/google-cloud-sdk/path.zsh.inc] in your profile to add the Google Cloud SDK command line tools to your $PATH.
-if [ -f '/opt/homebrew/share/google-cloud-sdk/path.zsh.inc' ]; then . '/opt/homebrew/share/google-cloud-sdk/path.zsh.inc'; fi
+(( $+commands[starship] )) && eval "$(starship init zsh)"
+[ -f ~/.safe-chain/scripts/init-posix.sh ] && source ~/.safe-chain/scripts/init-posix.sh
+[[ "${TERM_PROGRAM:-}" == (iTerm.app|Apple_Terminal) ]] && \
+  [ -f ~/.zsh/plugins/zsh-notify/notify.plugin.zsh ] && \
+  source ~/.zsh/plugins/zsh-notify/notify.plugin.zsh
 
-# Source [/opt/homebrew/share/google-cloud-sdk/completion.zsh.inc] in your profile to enable shell command completion for gcloud.
-if [ -f '/opt/homebrew/share/google-cloud-sdk/completion.zsh.inc' ]; then . '/opt/homebrew/share/google-cloud-sdk/completion.zsh.inc'; fi
+# ==============================================================================
+# 8. Local Overrides & Syntax Highlighting (must be at the very end)
+# ==============================================================================
 
-# zsh-completion
-if [ -d /opt/homebrew/share/zsh-completions ]; then
-    FPATH=/opt/homebrew/share/zsh-completions:$FPATH
-elif [ -d /usr/local/share/zsh-completions ]; then
-    FPATH=/usr/local/share/zsh-completions:$FPATH
-fi
-
-autoload -Uz compinit
-compinit
-
-## starship
-eval "$(starship init zsh)"
-
-## NumPy
-## https://cloud.google.com/iap/docs/using-tcp-forwarding?hl=ja#increasing_the_tcp_upload_bandwidth
-export CLOUDSDK_PYTHON_SITEPACKAGES=1
-
-source ~/.safe-chain/scripts/init-posix.sh # Safe-chain Zsh initialization script
-export PATH="$HOME/.local/bin:$PATH"
-
-# pnpm
-export PNPM_HOME="$HOME/Library/pnpm"
-case ":$PATH:" in
-  *":$PNPM_HOME/bin:"*) ;;
-  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
-esac
-# pnpm end
-
-# Antigravity
-export PATH="$HOME/.antigravity-ide/antigravity-ide/bin:$PATH"
-
-# Cargo
-export PATH="$HOME/.cargo/bin:$PATH"
-
-# zsh-syntax-highlighting (should be at the very end)
-if [ -f ~/.zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]; then
+[ -f "${HOME}/.zshrc.local" ] && source "${HOME}/.zshrc.local"
+[ -f ~/.zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ] && \
   source ~/.zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-fi
-
-setopt interactivecomments
