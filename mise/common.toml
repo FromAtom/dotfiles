@@ -55,6 +55,7 @@ adopt = true
 "brew:zsh-completions" = "latest"
 
 # Homebrew Casks
+"brew-cask:1password" = "latest"
 "brew-cask:1password-cli" = "latest"
 "brew-cask:codex" = "latest"
 "brew-cask:contexts" = "latest"
