@@ -1,6 +1,0 @@
-[submodule ".zsh/plugins/zsh-syntax-highlighting"]
-	path = .zsh/plugins/zsh-syntax-highlighting
-	url = https://github.com/zsh-users/zsh-syntax-highlighting.git
-[submodule ".zsh/plugins/zsh-notify"]
-	path = .zsh/plugins/zsh-notify
-	url = https://github.com/marzocchi/zsh-notify.git

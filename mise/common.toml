@@ -49,11 +49,11 @@ adopt = true
 "brew:peco" = "latest"
 "brew:source-highlight" = "latest"
 "brew:starship" = "latest"
-"brew:terminal-notifier" = "latest"
 "brew:the_silver_searcher" = "latest"
 "brew:tig" = "latest"
 "brew:tree" = "latest"
 "brew:zsh-completions" = "latest"
+"brew:zsh-syntax-highlighting" = "latest"
 
 # Homebrew Casks
 "brew-cask:1password" = "latest"
@@ -117,6 +117,3 @@ ApplePressAndHoldEnabled = false
 
 [bootstrap.macos.defaults."com.apple.dock"]
 persistent-apps = []
-
-[bootstrap.hooks]
-final = "git -C ~/projects/github.com/FromAtom/dotfiles submodule update --init --recursive"

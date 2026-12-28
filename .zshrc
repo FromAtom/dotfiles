@@ -166,19 +166,16 @@ alias be='bundle exec'
 alias xc='xed .'
 
 # ==============================================================================
-# 7. Prompt, Security & Plugins
+# 7. Prompt & Security
 # ==============================================================================
 
 (( $+commands[starship] )) && eval "$(starship init zsh)"
 [ -f ~/.safe-chain/scripts/init-posix.sh ] && source ~/.safe-chain/scripts/init-posix.sh
-[[ "${TERM_PROGRAM:-}" == (iTerm.app|Apple_Terminal) ]] && \
-  [ -f ~/.zsh/plugins/zsh-notify/notify.plugin.zsh ] && \
-  source ~/.zsh/plugins/zsh-notify/notify.plugin.zsh
 
 # ==============================================================================
 # 8. Local Overrides & Syntax Highlighting (must be at the very end)
 # ==============================================================================
 
 [ -f "${HOME}/.zshrc.local" ] && source "${HOME}/.zshrc.local"
-[ -f ~/.zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ] && \
-  source ~/.zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+[ -f /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ] && \
+  source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
