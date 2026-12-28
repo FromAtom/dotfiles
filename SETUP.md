@@ -52,9 +52,8 @@ git remote set-url origin git@github.com:FromAtom/dotfiles.git
 
 | 対象 | ファイル | 用途 |
 | --- | --- | --- |
-| SSH | `~/.ssh/config` | ローカルのエントリーポイント。`~/.ssh/config.d/*.conf` と公開リポジトリの `ssh/config` を `Include` する |
+| SSH | `~/.ssh/config` | 共通の SSH 設定と `~/.ssh/config.d/*.conf` の `Include` を初回生成するローカルファイル（`chmod 600`） |
 | SSH | `~/.ssh/config.d/<profile>.conf` | プロファイル別（`personal` / `work`）のローカル接続設定（`chmod 600`） |
-| SSH | `ssh/config`（公開リポジトリ） | 個人・仕事共通の SSH 設定 |
 | Git | `~/.config/git/config` | ローカルのエントリーポイント。`config.common` と `config.local` を `[include]` する |
 | Git | `~/.config/git/config.common` | 公開リポジトリの `git/config` へのシンボリックリンク（共通設定） |
 | Git | `~/.config/git/config.local` | マシン固有・仕事用の Git 設定（非 Git 管理） |

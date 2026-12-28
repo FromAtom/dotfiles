@@ -101,7 +101,13 @@ create_if_missing = true
 permissions = "0600"
 content = """
 Include ~/.ssh/config.d/*.conf
-Include ~/projects/github.com/FromAtom/dotfiles/ssh/config
+
+Host *
+  ControlMaster auto
+  ControlPath ~/.ssh/cm-%C
+  ServerAliveInterval 10
+  ServerAliveCountMax 12
+  IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
 """
 
 [bootstrap.macos.defaults.NSGlobalDomain]
