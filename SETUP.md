@@ -65,24 +65,4 @@ git remote set-url origin git@github.com:FromAtom/dotfiles.git
 | Zsh | `~/.zshrc` | 公開リポジトリの `.zshrc` へのシンボリックリンク（共通設定） |
 | Zsh | `~/.zshrc.local` | マシン固有・仕事用のシェル設定（非 Git 管理） |
 
-## 4. 日々の同期と確認コマンド
-
-```sh
-# 最新の dotfiles を取り込んで反映
-git pull && mise bootstrap
-
-# 変更内容の事前確認（ドライラン）
-mise bootstrap --dry-run
-
-# bootstrap 全体の状態確認
-mise bootstrap status
-
-# 未インストールパッケージの確認
-mise bootstrap packages status --missing
-
-# macOS defaults の差分確認
-mise bootstrap macos defaults status
-
-# dotfiles シンボリックリンクの状態確認
-mise dot status
-```
+日々の同期・確認コマンドおよびツール・パッケージのアップデート手順は [README.md](./README.md) を参照してください。
