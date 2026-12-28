@@ -3,6 +3,8 @@ min_version = "2026.10.4"
 
 [settings]
 idiomatic_version_file_enable_tools = ["ruby", "node", "python"]
+# Wait 7 days after release before installing new versions for supply-chain safety
+minimum_release_age = "7d"
 
 [tools]
 # Language runtimes (migrated from rbenv, nodebrew, pyenv)
