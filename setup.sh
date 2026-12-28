@@ -1,54 +1,56 @@
-#!/bin/bash
+#!/usr/bin/env bash
+# 使い方: ./setup.sh personal|work
+set -euo pipefail
 
-set -u
-
-THIS_DIR=$(cd $(dirname $0); pwd)
-cd $THIS_DIR
-
-# git submodule の初期化と更新
-if [ -d .git ]; then
-    git submodule update --init --recursive
+profile="${1:-}"
+if [ "$profile" != "personal" ] && [ "$profile" != "work" ]; then
+  echo "usage: $0 personal|work" >&2
+  exit 1
 fi
 
-# dotfilesのシンボリックリンク作成
-DOT_FILES=( .zsh .zshrc .emacs.d )
-for file in ${DOT_FILES[@]}
-do
-    ln -sf ${THIS_DIR}/$file ${HOME}
-done
+THIS_DIR="$(cd "$(dirname "$0")" && pwd)"
 
-# link git/config
-if [ -r ${THIS_DIR}/git/config ]; then
-  [ ! -d ~/.config/git ] && mkdir -pv ~/.config/git
-  ln -snf "${THIS_DIR}"/git/config ~/.config/git/config
+export PATH="$HOME/.local/bin:$PATH"
+if ! command -v mise >/dev/null 2>&1; then
+  echo "エラー: mise がインストールされていません。" >&2
+  echo "以下からインストールしてから再実行してください:" >&2
+  echo "  https://mise.jdx.dev/installing-mise.html" >&2
+  exit 1
 fi
 
-# link git/ignore
-if [ -r ${THIS_DIR}/git/ignore ]; then
-  [ ! -d ~/.config/git ] && mkdir -pv ~/.config/git
-  ln -snf ${THIS_DIR}/git/ignore ~/.config/git/ignore
+# 1. mise: 公開設定は conf.d/00-common.toml へリンクし、~/.config/mise/config.toml はマシン固有のローカル設定とする
+mkdir -p "$HOME/.config/mise/conf.d"
+if [ -L "$HOME/.config/mise/config.toml" ]; then
+  rm "$HOME/.config/mise/config.toml"
+fi
+if [ ! -e "$HOME/.config/mise/config.toml" ]; then
+  cp "${THIS_DIR}/templates/mise-config.toml" "$HOME/.config/mise/config.toml"
+fi
+ln -snf "${THIS_DIR}/mise/common.toml" "$HOME/.config/mise/conf.d/00-common.toml"
+mise trust "$HOME/.config/mise/config.toml"
+mise trust "$HOME/.config/mise/conf.d/00-common.toml"
+if [ "$profile" = "personal" ]; then
+  ln -snf "${THIS_DIR}/mise/personal.toml" "$HOME/.config/mise/conf.d/10-personal.toml"
+  mise trust "$HOME/.config/mise/conf.d/10-personal.toml"
+else
+  rm -f "$HOME/.config/mise/conf.d/10-personal.toml"
 fi
 
-# ~/.config/wezterm/wezterm.lua
-if [ -r ${THIS_DIR}/wezterm/wezterm.lua ]; then
-  [ ! -d ~/.config/wezterm ] && mkdir -pv ~/.config/wezterm
-  ln -snf ${THIS_DIR}/wezterm/wezterm.lua ~/.config/wezterm/wezterm.lua
-fi
+# 2. SSH: ディレクトリのパーミッション設定
+mkdir -p "$HOME/.ssh/config.d"
+chmod 700 "$HOME/.ssh" "$HOME/.ssh/config.d"
 
-# ~/.config/starship.toml
-if [ -r ${THIS_DIR}/starship/starship.toml ]; then
-  ln -snf ${THIS_DIR}/starship/starship.toml ~/.config/starship.toml
-fi
+# 3. mise bootstrap 実行
+mise bootstrap
 
-# macOS向けの処理
-if [ "$(uname)" == 'Darwin' ]; then
-    # ref: https://fromatom.hatenablog.com/entry/2018/09/14/134142
-    defaults write -g ApplePressAndHoldEnabled -bool false
+if [ "$profile" = "work" ]; then
+  cat <<'EOF'
 
-    # Homebrew
-    if ! which brew > /dev/null; then
-        /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"
-    fi
-    brew tap Homebrew/bundle
-    brew bundle
+============================================================
+仕事用 Mac の追加セットアップ手順（詳細は SETUP.md を参照）
+============================================================
+1. 仕事用の SSH 鍵を準備し、~/.ssh/config.d/work.conf に接続設定を記入する
+2. 仕事用の非公開リポジトリを clone し、その中の手順に従う
+============================================================
+EOF
 fi

@@ -1,0 +1,121 @@
+# WARNING: PUBLIC REPOSITORY — Do not add work/private tools here.
+min_version = "2026.10.4"
+
+[settings]
+idiomatic_version_file_enable_tools = ["ruby", "node", "python"]
+# Wait 7 days after release before installing new versions for supply-chain safety
+minimum_release_age = "7d"
+
+[tools]
+# Language runtimes (migrated from rbenv, nodebrew, pyenv)
+ruby = "latest"
+node = "lts"
+python = "latest"
+
+# CLI tools managed by mise
+pnpm = "latest"
+swiftformat = "latest"
+swiftlint = "latest"
+"github:hokaccha/givy" = "latest"
+
+[bootstrap.brew]
+# 手動・既存Homebrewで導入済みのパッケージ/アプリを取り込む
+adopt = true
+
+[bootstrap.brew.taps]
+"docker/tap" = "https://github.com/docker/homebrew-tap.git"
+
+[bootstrap.packages]
+# miseでruby/python/nodeをビルドするための依存
+"brew:autoconf" = "latest"
+"brew:automake" = "latest"
+"brew:pkgconf" = "latest"
+"brew:openssl@3" = "latest"
+
+# Homebrew Formulae
+"brew:act" = "latest"
+"brew:curl" = "latest"
+"brew:eza" = "latest"
+"brew:ffmpeg" = "latest"
+"brew:gh" = "latest"
+"brew:ghq" = "latest"
+"brew:gibo" = "latest"
+"brew:gifsicle" = "latest"
+"brew:git" = "latest"
+"brew:imagemagick" = "latest"
+"brew:jq" = "latest"
+"brew:nono" = "latest"
+"brew:peco" = "latest"
+"brew:source-highlight" = "latest"
+"brew:starship" = "latest"
+"brew:terminal-notifier" = "latest"
+"brew:the_silver_searcher" = "latest"
+"brew:tig" = "latest"
+"brew:tree" = "latest"
+"brew:zsh-completions" = "latest"
+
+# Homebrew Casks
+"brew-cask:1password" = "latest"
+"brew-cask:1password-cli" = "latest"
+"brew-cask:codex" = "latest"
+"brew-cask:contexts" = "latest"
+"brew-cask:discord" = "latest"
+"brew-cask:gcloud-cli" = "latest"
+"brew-cask:google-chrome" = "latest"
+"brew-cask:herdr-app" = "latest"
+"brew-cask:karabiner-elements" = "latest"
+"brew-cask:mitmproxy" = "latest"
+"brew-cask:monitorcontrol" = "latest"
+"brew-cask:provisionql" = "latest"
+"brew-cask:docker/tap/sbx" = "latest"
+"brew-cask:slack" = "latest"
+"brew-cask:visual-studio-code" = "latest"
+"brew-cask:wezterm" = "latest"
+"brew-cask:xcodes" = "latest"
+
+# Fonts
+"brew-cask:font-hack-nerd-font" = "latest"
+"brew-cask:font-hackgen" = "latest"
+"brew-cask:font-hackgen-nerd" = "latest"
+
+[dotfiles]
+"~/.zsh" = { source = "~/projects/github.com/FromAtom/dotfiles/.zsh" }
+"~/.zshrc" = { source = "~/projects/github.com/FromAtom/dotfiles/.zshrc" }
+# git/config は ~/.config/git/config.common にリンクし、ローカルの ~/.config/git/config から [include] する
+"~/.config/git/config.common" = { source = "~/projects/github.com/FromAtom/dotfiles/git/config" }
+"~/.config/git/ignore" = { source = "~/projects/github.com/FromAtom/dotfiles/git/ignore" }
+"~/.config/wezterm/wezterm.lua" = { source = "~/projects/github.com/FromAtom/dotfiles/wezterm/wezterm.lua" }
+"~/.config/starship.toml" = { source = "~/projects/github.com/FromAtom/dotfiles/starship/starship.toml" }
+
+[dotfiles."~/.config/git/config"]
+create_if_missing = true
+content = """
+[include]
+	path = ~/.config/git/config.common
+[include]
+	path = ~/.config/git/config.local
+"""
+
+[dotfiles."~/.ssh/config"]
+create_if_missing = true
+permissions = "0600"
+content = """
+Include ~/.ssh/config.d/*.conf
+
+Host *
+  ControlMaster auto
+  ControlPath ~/.ssh/cm-%C
+  ServerAliveInterval 10
+  ServerAliveCountMax 12
+  IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
+"""
+
+[bootstrap.macos.defaults.NSGlobalDomain]
+# ref: https://fromatom.hatenablog.com/entry/2018/09/14/134142
+ApplePressAndHoldEnabled = false
+
+[bootstrap.macos.defaults."com.apple.dock"]
+persistent-apps = []
+
+[bootstrap.hooks]
+final = "git -C ~/projects/github.com/FromAtom/dotfiles submodule update --init --recursive"
