@@ -166,16 +166,23 @@ alias be='bundle exec'
 alias xc='xed .'
 
 # ==============================================================================
-# 7. Prompt & Security
+# 7. Prompt
 # ==============================================================================
 
 (( $+commands[starship] )) && eval "$(starship init zsh)"
-[ -f ~/.safe-chain/scripts/init-posix.sh ] && source ~/.safe-chain/scripts/init-posix.sh
 
 # ==============================================================================
-# 8. Local Overrides & Syntax Highlighting (must be at the very end)
+# 8. Local Overrides & Syntax Highlighting
 # ==============================================================================
 
 [ -f "${HOME}/.zshrc.local" ] && source "${HOME}/.zshrc.local"
 [ -f /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ] && \
   source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+
+# ==============================================================================
+# 9. Safe Chain (must be at the very end for `safe-chain setup` idempotency)
+# ==============================================================================
+
+[ -f ~/.safe-chain/scripts/init-posix.sh ] || \
+  echo "[safe-chain] 未セットアップです。初回のみ \`safe-chain setup\` を実行してください。" >&2
+source ~/.safe-chain/scripts/init-posix.sh # Safe-chain Zsh initialization script
