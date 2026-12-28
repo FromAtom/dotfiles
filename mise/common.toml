@@ -42,6 +42,7 @@ adopt = true
 "brew:gibo" = "latest"
 "brew:gifsicle" = "latest"
 "brew:git" = "latest"
+"brew:hunk" = "latest"
 "brew:imagemagick" = "latest"
 "brew:jq" = "latest"
 "brew:nono" = "latest"
