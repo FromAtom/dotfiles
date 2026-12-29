@@ -40,7 +40,23 @@ fi
 mkdir -p "$HOME/.ssh/config.d"
 chmod 700 "$HOME/.ssh" "$HOME/.ssh/config.d"
 
+# 既存の通常ファイル ~/.zshrc（Homebrew / mise 導入時に作られたもの等）があれば退避する
+if [ -f "$HOME/.zshrc" ] && [ ! -L "$HOME/.zshrc" ]; then
+  backup="$HOME/.zshrc.bak.$(date +%Y%m%d%H%M%S)"
+  mv "$HOME/.zshrc" "$backup"
+  echo "既存の ~/.zshrc を ${backup} に退避しました。"
+fi
+
+# 既存の通常ディレクトリ ~/.config/karabiner があれば退避する
+if [ -d "$HOME/.config/karabiner" ] && [ ! -L "$HOME/.config/karabiner" ]; then
+  backup="$HOME/.config/karabiner.bak.$(date +%Y%m%d%H%M%S)"
+  mv "$HOME/.config/karabiner" "$backup"
+  echo "既存の ~/.config/karabiner を ${backup} に退避しました。"
+fi
+
 # 3. mise bootstrap 実行
+# packages（karabiner-elements 等）導入前に dotfiles のリンクを張っておき、設定ディレクトリ競合を防ぐ
+mise bootstrap --only dotfiles
 mise bootstrap
 
 if [ ! -f "$HOME/.safe-chain/scripts/init-posix.sh" ]; then

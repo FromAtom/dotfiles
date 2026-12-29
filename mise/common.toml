@@ -88,6 +88,7 @@ adopt = true
 "~/.config/git/ignore" = { source = "~/projects/github.com/FromAtom/dotfiles/git/ignore" }
 "~/.config/wezterm/wezterm.lua" = { source = "~/projects/github.com/FromAtom/dotfiles/wezterm/wezterm.lua" }
 "~/.config/starship.toml" = { source = "~/projects/github.com/FromAtom/dotfiles/starship/starship.toml" }
+"~/.config/karabiner" = { source = "~/projects/github.com/FromAtom/dotfiles/karabiner" }
 
 [dotfiles."~/.config/git/config"]
 create_if_missing = true
