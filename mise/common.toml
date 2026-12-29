@@ -25,6 +25,7 @@ adopt = true
 
 [bootstrap.brew.taps]
 "docker/tap" = "https://github.com/docker/homebrew-tap.git"
+"kiokuteam/tap" = "https://github.com/kiokuteam/homebrew-tap.git"
 "mattt/tap" = "https://github.com/mattt/homebrew-tap.git"
 
 [bootstrap.packages]
@@ -70,6 +71,8 @@ adopt = true
 "brew-cask:karabiner-elements" = "latest"
 "brew-cask:mitmproxy" = "latest"
 "brew-cask:monitorcontrol" = "latest"
+"brew-cask:nani" = "latest"
+"brew-cask:kiokuteam/tap/paco" = "latest"
 "brew-cask:provisionql" = "latest"
 "brew-cask:docker/tap/sbx" = "latest"
 "brew-cask:slack" = "latest"
@@ -136,6 +139,7 @@ NSAutomaticSpellingCorrectionEnabled = false
 "com.apple.trackpad.scaling" = 2.0
 
 [bootstrap.macos.defaults."com.apple.dock"]
+autohide = true
 persistent-apps = []
 
 # 隠しファイルを表示し、デフォルトを列表示にする
