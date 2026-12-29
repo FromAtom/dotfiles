@@ -140,6 +140,10 @@ persistent-apps = []
 AppleShowAllFiles = true
 FXPreferredViewStyle = "clmv"
 
+# スクリーンショットの保存先を ~/Desktop/screenshots に変更
+[bootstrap.macos.defaults."com.apple.screencapture"]
+location = "~/Desktop/screenshots"
+
 # トラックパッドのタップでクリック・3本指ドラッグ
 [bootstrap.macos.defaults."com.apple.AppleMultitouchTrackpad"]
 Clicking = true
@@ -172,7 +176,7 @@ path = ["64"]
 value = { enabled = true, value = { parameters = [32, 49, 262144], type = "standard" } }
 
 [bootstrap.hooks]
-final = """
+final = '''
 # Spotlight のインデックス対象から除外するディレクトリ（存在するディレクトリのみ適用）
 if command -v mdexclude >/dev/null 2>&1; then
   for dir in \
@@ -189,4 +193,9 @@ if command -v mdexclude >/dev/null 2>&1; then
     fi
   done
 fi
-"""
+
+# スクリーンショット保存先ディレクトリ作成と Finder タグ（Red）付与
+mkdir -p "$HOME/Desktop/screenshots"
+tag_hex="$(printf '["Red\\n6"]' | plutil -convert binary1 -o - - | xxd -p | tr -d '\n')"
+xattr -wx com.apple.metadata:_kMDItemUserTags "$tag_hex" "$HOME/Desktop/screenshots"
+'''
