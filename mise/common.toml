@@ -25,6 +25,8 @@ adopt = true
 
 [bootstrap.brew.taps]
 "docker/tap" = "https://github.com/docker/homebrew-tap.git"
+"kiokuteam/tap" = "https://github.com/kiokuteam/homebrew-tap.git"
+"mattt/tap" = "https://github.com/mattt/homebrew-tap.git"
 
 [bootstrap.packages]
 # miseでruby/python/nodeをビルドするための依存
@@ -46,6 +48,7 @@ adopt = true
 "brew:hunk" = "latest"
 "brew:imagemagick" = "latest"
 "brew:jq" = "latest"
+"brew:mattt/tap/mdexclude" = "latest"
 "brew:nono" = "latest"
 "brew:peco" = "latest"
 "brew:source-highlight" = "latest"
@@ -64,10 +67,13 @@ adopt = true
 "brew-cask:discord" = "latest"
 "brew-cask:gcloud-cli" = "latest"
 "brew-cask:google-chrome" = "latest"
+"brew-cask:google-japanese-ime" = "latest"
 "brew-cask:herdr-app" = "latest"
 "brew-cask:karabiner-elements" = "latest"
 "brew-cask:mitmproxy" = "latest"
 "brew-cask:monitorcontrol" = "latest"
+"brew-cask:nani" = "latest"
+"brew-cask:kiokuteam/tap/paco" = "latest"
 "brew-cask:provisionql" = "latest"
 "brew-cask:docker/tap/sbx" = "latest"
 "brew-cask:slack" = "latest"
@@ -88,6 +94,9 @@ adopt = true
 "~/.config/git/ignore" = { source = "~/projects/github.com/FromAtom/dotfiles/git/ignore" }
 "~/.config/wezterm/wezterm.lua" = { source = "~/projects/github.com/FromAtom/dotfiles/wezterm/wezterm.lua" }
 "~/.config/starship.toml" = { source = "~/projects/github.com/FromAtom/dotfiles/starship/starship.toml" }
+"~/.config/karabiner" = { source = "~/projects/github.com/FromAtom/dotfiles/karabiner" }
+"~/.config/herdr-app/settings.json" = { source = "~/projects/github.com/FromAtom/dotfiles/herdr-app/settings.json" }
+"~/.config/herdr-app/keys.json" = { source = "~/projects/github.com/FromAtom/dotfiles/herdr-app/keys.json" }
 
 [dotfiles."~/.config/git/config"]
 create_if_missing = true
@@ -116,5 +125,100 @@ Host *
 # ref: https://fromatom.hatenablog.com/entry/2018/09/14/134142
 ApplePressAndHoldEnabled = false
 
+# キーリピートを最速に
+KeyRepeat = 2
+InitialKeyRepeat = 15
+
+# 自動テキスト置換（大文字化・ピリオド・スマート引用符・スマートダッシュ・スペル修正）をOFF
+NSAutomaticCapitalizationEnabled = false
+NSAutomaticPeriodSubstitutionEnabled = false
+NSAutomaticQuoteSubstitutionEnabled = false
+NSAutomaticDashSubstitutionEnabled = false
+NSAutomaticSpellingCorrectionEnabled = false
+
+# トラックパッドのポインタの速度を速く（statusは型も比較するためfloatで指定）
+"com.apple.trackpad.scaling" = 2.0
+
 [bootstrap.macos.defaults."com.apple.dock"]
+autohide = true
 persistent-apps = []
+
+# 隠しファイルを表示し、デフォルトを列表示にする
+[bootstrap.macos.defaults."com.apple.finder"]
+AppleShowAllFiles = true
+FXPreferredViewStyle = "clmv"
+
+# スクリーンショットの保存先を ~/Desktop/screenshots に変更
+[bootstrap.macos.defaults."com.apple.screencapture"]
+location = "~/Desktop/screenshots"
+
+# トラックパッドのタップでクリック・3本指ドラッグ
+[bootstrap.macos.defaults."com.apple.AppleMultitouchTrackpad"]
+Clicking = true
+TrackpadThreeFingerDrag = true
+Dragging = false
+
+[bootstrap.macos.defaults."com.apple.driver.AppleBluetoothMultitouch.trackpad"]
+Clicking = true
+TrackpadThreeFingerDrag = true
+Dragging = false
+
+# メニューバーの時計表示（日付・曜日・デジタル・コロン点滅・秒を表示）
+[bootstrap.macos.defaults."com.apple.menuextra.clock"]
+ShowDate = 0
+ShowDayOfWeek = true
+IsAnalog = false
+FlashDateSeparators = true
+ShowSeconds = true
+
+[[bootstrap.macos.defaults_entries]]
+domain = "NSGlobalDomain"
+key = "com.apple.mouse.tapBehavior"
+host = "current"
+value = 1
+
+# Ctrl+Spaceの「前の入力ソースを選択」を無効化（入力ソースの切り替えはKarabinerの英数/かなキーで行う）
+[[bootstrap.macos.defaults_entries]]
+domain = "com.apple.symbolichotkeys"
+key = "AppleSymbolicHotKeys"
+path = ["60"]
+value = { enabled = false, value = { parameters = [32, 49, 262144], type = "standard" } }
+
+# Spotlight起動ショートカットをCtrl+Spaceに変更
+[[bootstrap.macos.defaults_entries]]
+domain = "com.apple.symbolichotkeys"
+key = "AppleSymbolicHotKeys"
+path = ["64"]
+value = { enabled = true, value = { parameters = [32, 49, 262144], type = "standard" } }
+
+# メニューバーにバッテリー残量（%）を表示
+[[bootstrap.macos.defaults_entries]]
+domain = "com.apple.controlcenter"
+key = "BatteryShowPercentage"
+host = "current"
+value = true
+
+[bootstrap.hooks]
+final = '''
+# Spotlight のインデックス対象から除外するディレクトリ（存在するディレクトリのみ適用）
+if command -v mdexclude >/dev/null 2>&1; then
+  for dir in \
+    "$HOME/.claude" \
+    "$HOME/.codex" \
+    "$HOME/.gemini" \
+    "$HOME/.copilot" \
+    "$HOME/.local/share/opencode" \
+    "$HOME/.paseo" \
+    "$HOME/Library/Application Support/Claude" \
+    "$HOME/Library/Application Support/Codex"; do
+    if [ -d "$dir" ]; then
+      mdexclude add "$dir"
+    fi
+  done
+fi
+
+# スクリーンショット保存先ディレクトリ作成と Finder タグ（Red）付与
+mkdir -p "$HOME/Desktop/screenshots"
+tag_hex="$(printf '["Red\\n6"]' | plutil -convert binary1 -o - - | xxd -p | tr -d '\n')"
+xattr -wx com.apple.metadata:_kMDItemUserTags "$tag_hex" "$HOME/Desktop/screenshots"
+'''

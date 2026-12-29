@@ -1,0 +1,20 @@
+{
+  "zoom": 1.2,
+  "sounds": {
+    "enabled": true
+  },
+  "font_ligatures": false,
+  "minimum_contrast": 1,
+  "telemetry": false,
+  "font": "HackGen Console NF",
+  "ui_font": "Noto Sans JP",
+  "layouts": {
+    "main": {
+      "pane_gaps": "off",
+      "sidebar_button": "rail",
+      "space_marks": "color",
+      "helpers": "show"
+    }
+  },
+  "appearance": "dark"
+}

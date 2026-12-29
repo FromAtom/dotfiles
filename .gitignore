@@ -1,1 +1,4 @@
 .DS_Store
+
+# Karabiner-Elements auto backups
+karabiner/automatic_backups/
