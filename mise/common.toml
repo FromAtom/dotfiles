@@ -132,6 +132,9 @@ NSAutomaticQuoteSubstitutionEnabled = false
 NSAutomaticDashSubstitutionEnabled = false
 NSAutomaticSpellingCorrectionEnabled = false
 
+# トラックパッドのポインタの速度を速く（statusは型も比較するためfloatで指定）
+"com.apple.trackpad.scaling" = 2.0
+
 [bootstrap.macos.defaults."com.apple.dock"]
 persistent-apps = []
 
@@ -174,6 +177,13 @@ domain = "com.apple.symbolichotkeys"
 key = "AppleSymbolicHotKeys"
 path = ["64"]
 value = { enabled = true, value = { parameters = [32, 49, 262144], type = "standard" } }
+
+# メニューバーにバッテリー残量（%）を表示
+[[bootstrap.macos.defaults_entries]]
+domain = "com.apple.controlcenter"
+key = "BatteryShowPercentage"
+host = "current"
+value = true
 
 [bootstrap.hooks]
 final = '''
