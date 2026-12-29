@@ -221,4 +221,9 @@ fi
 mkdir -p "$HOME/Desktop/screenshots"
 tag_hex="$(printf '["Red\\n6"]' | plutil -convert binary1 -o - - | xxd -p | tr -d '\n')"
 xattr -wx com.apple.metadata:_kMDItemUserTags "$tag_hex" "$HOME/Desktop/screenshots"
+
+# zsh compinit の insecure directories 警告を防ぐ（Homebrew の /opt/homebrew/share の g+w を除去）
+if [ -d /opt/homebrew/share ]; then
+  chmod go-w /opt/homebrew/share 2>/dev/null || true
+fi
 '''
