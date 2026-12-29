@@ -67,6 +67,7 @@ adopt = true
 "brew-cask:discord" = "latest"
 "brew-cask:gcloud-cli" = "latest"
 "brew-cask:google-chrome" = "latest"
+"brew-cask:google-japanese-ime" = "latest"
 "brew-cask:herdr-app" = "latest"
 "brew-cask:karabiner-elements" = "latest"
 "brew-cask:mitmproxy" = "latest"
@@ -161,6 +162,14 @@ Dragging = false
 Clicking = true
 TrackpadThreeFingerDrag = true
 Dragging = false
+
+# メニューバーの時計表示（日付・曜日・デジタル・コロン点滅・秒を表示）
+[bootstrap.macos.defaults."com.apple.menuextra.clock"]
+ShowDate = 0
+ShowDayOfWeek = true
+IsAnalog = false
+FlashDateSeparators = true
+ShowSeconds = true
 
 [[bootstrap.macos.defaults_entries]]
 domain = "NSGlobalDomain"
