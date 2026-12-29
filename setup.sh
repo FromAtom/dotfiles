@@ -54,6 +54,15 @@ if [ -d "$HOME/.config/karabiner" ] && [ ! -L "$HOME/.config/karabiner" ]; then
   echo "既存の ~/.config/karabiner を ${backup} に退避しました。"
 fi
 
+# 既存の通常ファイル ~/.config/herdr-app/{settings.json,keys.json} があれば退避する
+for herdr_cfg in "$HOME/.config/herdr-app/settings.json" "$HOME/.config/herdr-app/keys.json"; do
+  if [ -f "$herdr_cfg" ] && [ ! -L "$herdr_cfg" ]; then
+    backup="${herdr_cfg}.bak.$(date +%Y%m%d%H%M%S)"
+    mv "$herdr_cfg" "$backup"
+    echo "既存の ${herdr_cfg} を ${backup} に退避しました。"
+  fi
+done
+
 # 3. mise bootstrap 実行
 # packages（karabiner-elements 等）導入前に dotfiles のリンクを張っておき、設定ディレクトリ競合を防ぐ
 mise bootstrap --only dotfiles
