@@ -137,7 +137,7 @@ NSAutomaticDashSubstitutionEnabled = false
 NSAutomaticSpellingCorrectionEnabled = false
 
 # トラックパッドのポインタの速度を速く（statusは型も比較するためfloatで指定）
-"com.apple.trackpad.scaling" = 2.0
+"com.apple.trackpad.scaling" = 1.5
 
 [bootstrap.macos.defaults."com.apple.dock"]
 autohide = true
@@ -156,12 +156,12 @@ location = "~/Desktop/screenshots"
 [bootstrap.macos.defaults."com.apple.AppleMultitouchTrackpad"]
 Clicking = true
 TrackpadThreeFingerDrag = true
-Dragging = false
+Dragging = 0
 
 [bootstrap.macos.defaults."com.apple.driver.AppleBluetoothMultitouch.trackpad"]
 Clicking = true
 TrackpadThreeFingerDrag = true
-Dragging = false
+Dragging = 0
 
 # メニューバーの時計表示（日付・曜日・デジタル・コロン点滅・秒を表示）
 [bootstrap.macos.defaults."com.apple.menuextra.clock"]
