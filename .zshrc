@@ -185,4 +185,4 @@ alias xc='xed .'
 
 [ -f ~/.safe-chain/scripts/init-posix.sh ] || \
   echo "[safe-chain] 未セットアップです。初回のみ \`safe-chain setup\` を実行してください。" >&2
-source ~/.safe-chain/scripts/init-posix.sh # Safe-chain Zsh initialization script
+source /Users/fromatom/.safe-chain/scripts/init-posix.sh # Safe-chain Zsh initialization script
