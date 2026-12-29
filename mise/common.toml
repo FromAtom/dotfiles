@@ -62,7 +62,6 @@ adopt = true
 # Homebrew Casks
 "brew-cask:1password" = "latest"
 "brew-cask:1password-cli" = "latest"
-"brew-cask:codex" = "latest"
 "brew-cask:contexts" = "latest"
 "brew-cask:discord" = "latest"
 "brew-cask:gcloud-cli" = "latest"
