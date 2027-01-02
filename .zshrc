@@ -46,6 +46,9 @@ export PNPM_HOME="$HOME/Library/pnpm"
 [ -f "${HOMEBREW_PREFIX:-/opt/homebrew}/share/google-cloud-sdk/path.zsh.inc" ] && \
   source "${HOMEBREW_PREFIX:-/opt/homebrew}/share/google-cloud-sdk/path.zsh.inc"
 
+# Telemetry (modern-web-guidance)
+export DISABLE_TELEMETRY=1
+
 # ==============================================================================
 # 2. Zsh Options & History
 # ==============================================================================
