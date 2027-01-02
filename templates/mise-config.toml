@@ -1,2 +1,0 @@
-# Machine-local mise config (not tracked in public dotfiles).
-# Public config is loaded from ~/.config/mise/conf.d/00-common.toml

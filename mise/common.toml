@@ -97,6 +97,13 @@ adopt = true
 "~/.config/herdr-app/settings.json" = { source = "~/projects/github.com/FromAtom/dotfiles/herdr-app/settings.json" }
 "~/.config/herdr-app/keys.json" = { source = "~/projects/github.com/FromAtom/dotfiles/herdr-app/keys.json" }
 
+[dotfiles."~/.config/mise/config.toml"]
+create_if_missing = true
+content = """
+# マシン固有のローカル mise 設定（公開 dotfiles では管理しない）
+# 公開設定は ~/.config/mise/conf.d/00-common.toml から読み込まれる
+"""
+
 [dotfiles."~/.config/git/config"]
 create_if_missing = true
 content = """

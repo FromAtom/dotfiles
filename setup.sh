@@ -18,16 +18,9 @@ if ! command -v mise >/dev/null 2>&1; then
   exit 1
 fi
 
-# 1. mise: 公開設定は conf.d/00-common.toml へリンクし、~/.config/mise/config.toml はマシン固有のローカル設定とする
+# 1. mise: 公開設定を conf.d/ へリンクする（ローカル設定の ~/.config/mise/config.toml は mise bootstrap の dotfiles で初回生成する）
 mkdir -p "$HOME/.config/mise/conf.d"
-if [ -L "$HOME/.config/mise/config.toml" ]; then
-  rm "$HOME/.config/mise/config.toml"
-fi
-if [ ! -e "$HOME/.config/mise/config.toml" ]; then
-  cp "${THIS_DIR}/templates/mise-config.toml" "$HOME/.config/mise/config.toml"
-fi
 ln -snf "${THIS_DIR}/mise/common.toml" "$HOME/.config/mise/conf.d/00-common.toml"
-mise trust "$HOME/.config/mise/config.toml"
 mise trust "$HOME/.config/mise/conf.d/00-common.toml"
 if [ "$profile" = "personal" ]; then
   ln -snf "${THIS_DIR}/mise/personal.toml" "$HOME/.config/mise/conf.d/10-personal.toml"
